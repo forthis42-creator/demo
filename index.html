@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biriyani Charity Project</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#101c30;--gold:#e9bd66;--bg:#f4f6fa;--text:#18263c;--muted:#8290a4;--line:#e9edf3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+.hero{background:linear-gradient(120deg,#101c30,#1c3555 70%,#263f61);color:white;padding:32px 5% 45px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-170px;box-shadow:0 0 0 40px #ffffff08,0 0 0 80px #ffffff05}
+.hero-content{max-width:1150px;margin:auto;position:relative;z-index:1}
+.logo{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{margin:30px 0 8px;font-size:clamp(27px,5vw,43px);font-weight:900;letter-spacing:-1.5px}
+.hero p{margin:0;color:#c0ccdd;font-size:13px}
+.container{max-width:1150px;margin:-20px auto 0;padding:0 20px;position:relative;z-index:2}
+.overview{display:grid;grid-template-columns:1.6fr 1fr;gap:15px}
+.total-box,.club-box{border-radius:15px;padding:25px;box-shadow:0 8px 25px #1428460d}
+.total-box{background:linear-gradient(120deg,#e9bd66,#f5d99b);color:#273146}
+.club-box{background:white;border:1px solid var(--line)}
+.label{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.total-number{font-size:48px;font-weight:900;letter-spacing:-2px;margin-top:10px}
+.club-number{font-size:36px;font-weight:900;margin-top:12px;color:var(--navy)}
+.sub{font-size:11px;margin-top:6px;opacity:.7}
+.section{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:15px;margin:35px 0 18px}
+.section h2{font-size:20px;margin:0 0 6px;letter-spacing:-.5px}
+.section p{color:var(--muted);font-size:11px;margin:0}
+.search-wrap{display:flex;align-items:center;background:white;border:1px solid var(--line);border-radius:8px;padding:0 13px;width:260px}
+.search-wrap span{color:#8895a7}
+.search{width:100%;border:0;outline:0;padding:12px 9px;font-family:inherit;font-size:12px;background:transparent}
+.club-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.club-card{background:white;border:1px solid var(--line);border-radius:11px;padding:18px;display:flex;align-items:center;gap:13px;transition:.2s;min-width:0}
+.club-card:hover{border-color:#c9a65f;transform:translateY(-2px);box-shadow:0 8px 20px #10233d0b}
+.club-index{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:#f0f3f8;color:#66758b;font-size:12px;font-weight:800}
+.club-info{flex:1;min-width:0}
+.club-name{font-size:12px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+.club-caption{color:#9ba5b4;font-size:10px;margin-top:5px}
+.qty-input{width:95px;flex-shrink:0;border:1px solid #dfe5ee;border-radius:7px;padding:11px 5px;background:#f8fafc;color:var(--navy);font-family:inherit;font-size:17px;font-weight:800;text-align:center;outline:none}
+.qty-input:focus{border-color:#c99c47;background:#fffdf8;box-shadow:0 0 0 3px #e9bd6620}
+.bottom-total{margin-top:24px;background:var(--navy);border-radius:14px;padding:25px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bottom-total .label{color:#c1ccdc}
+.bottom-total strong{display:block;color:var(--gold);font-size:34px;margin-top:8px}
+.total-symbol{font-size:38px;color:#e9bd66}
+.actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.action-group{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:7px;padding:12px 16px;font-size:11px;font-family:inherit;font-weight:800;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.print-btn{background:#e9bd66;color:#17243a}
+.export-btn{background:#183657;color:white}
+.reset-btn{background:#fff0f0;color:#b33e3e}
+.note{font-size:10px;color:#8995a6}
+footer{text-align:center;padding:38px 10px 25px;font-size:10px;letter-spacing:1px;color:#929eae}
+@media(max-width:650px){.hero{padding:25px 20px 40px}.hero h1{margin-top:25px}.container{padding:0 12px}.overview{grid-template-columns:1fr 1fr;gap:9px}.total-box,.club-box{padding:16px}.total-number{font-size:33px}.club-number{font-size:29px}.club-grid{grid-template-columns:1fr}.section{margin:27px 0 15px}.search-wrap{width:100%}.bottom-total{padding:19px}.bottom-total strong{font-size:29px}.action-group{width:100%}.action-group button{flex:1}}
+@media(max-width:370px){.overview{grid-template-columns:1fr}.qty-input{width:76px}.club-card{padding:13px 10px}}
+@media print{body{background:white}.hero{background:#10233f!important;color:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.container{margin:15px auto}.actions,.search-wrap,.note{display:none!important}.club-card,.total-box,.club-box,.bottom-total{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}.club-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-content">
+<div class="logo">COMMUNITY CHARITY PROJECT</div>
+<h1>Biriyani Order Collection</h1>
+<p>Club-wise packet booking management</p>
+</div></header>
+<main class="container">
+<section class="overview">
+<div class="total-box"><div class="label">Total Biriyani Packets</div><div class="total-number" id="totalTop">0</div><div class="sub">Combined quantity from all clubs</div></div>
+<div class="club-box"><div class="label">Clubs Ordered</div><div class="club-number" id="clubCount">0</div><div class="sub">Active club orders</div></div>
+</section>
+<section class="section">
+<div><h2>Club Order Register</h2><p>Enter the required biriyani packet quantity</p></div>
+<div class="search-wrap"><span>⌕</span><input class="search" id="search" type="search" placeholder="Search club name..."></div>
+</section>
+<section class="club-grid" id="clubGrid"></section>
+<section class="bottom-total">
+<div><div class="label">Grand Total</div><strong id="totalBottom">0</strong><div class="sub" style="color:#c1ccdc">Total Biriyani Packets</div></div>
+<div class="total-symbol">Σ</div>
+</section>
+<section class="actions">
+<div class="note">Data is saved automatically in this browser.</div>
+<div class="action-group">
+<button class="print-btn" onclick="window.print()">Print Report</button>
+<button class="export-btn" onclick="downloadCSV()">Export CSV</button>
+<button class="reset-btn" onclick="resetData()">Reset</button>
+</div>
+</section>
+</main>
+<footer>BIRIYANI CHARITY PROJECT · ORDER COLLECTION</footer>
+<script>
+const clubs=[
+"TASC POOCHAPPOYIL","AKSHAYA VENTHODAN PADI","NSC ANCHACHAVIDI",
+"VICTORY MOOCHIKKAL","FASC PALLISERI","MIRACLE FC PARACHOLA",
+"FRIENDS CLUB KALIKAVU","NEW STAR THATTANKUNNU","VELLAYUR CLUB",
+"PFC PUTTAMANNA","KARUTHENI CLUB","INDEPENDENCE AMBALAKKADAVU",
+"MORNING STAR UDHIRAMPOYIL","PEVUMTHARA"
+];
+let orders={};
+try{orders=JSON.parse(localStorage.getItem("biriyaniOrders")||"{}")||{};}catch(e){orders={};}
+const grid=document.getElementById("clubGrid");
+function renderClubs(){
+ grid.innerHTML="";
+ clubs.forEach((club,index)=>{
+  const card=document.createElement("article");card.className="club-card";card.dataset.name=club.toLowerCase();
+  const number=document.createElement("div");number.className="club-index";number.textContent=String(index+1).padStart(2,"0");
+  const info=document.createElement("div");info.className="club-info";
+  const name=document.createElement("div");name.className="club-name";name.textContent=club;
+  const caption=document.createElement("div");caption.className="club-caption";caption.textContent="BIRIYANI ORDER";
+  info.append(name,caption);
+  const input=document.createElement("input");input.type="number";input.min="0";input.step="1";input.placeholder="0";input.className="qty-input";input.value=orders[club]||"";input.setAttribute("aria-label","Quantity for "+club);
+  input.addEventListener("input",()=>{
+   const value=input.value;
+   if(value!==""&&(!Number.isSafeInteger(Number(value))||Number(value)<0)){input.setCustomValidity("Enter a valid whole number");return;}
+   input.setCustomValidity("");orders[club]=value;
+   localStorage.setItem("biriyaniOrders",JSON.stringify(orders));updateTotals();
+  });
+  card.append(number,info,input);grid.appendChild(card);
+ });
+}
+function updateTotals(){
+ let total=0,active=0;
+ clubs.forEach(club=>{const qty=Number(orders[club])||0;total+=qty;if(qty>0)active++;});
+ const formatted=total.toLocaleString("en-IN");
+ document.getElementById("totalTop").textContent=formatted;
+ document.getElementById("totalBottom").textContent=formatted;
+ document.getElementById("clubCount").textContent=active;
+}
+document.getElementById("search").addEventListener("input",function(){
+ const search=this.value.toLowerCase();
+ document.querySelectorAll(".club-card").forEach(card=>{card.style.display=card.dataset.name.includes(search)?"flex":"none";});
+});
+function downloadCSV(){
+ let csv="No,Club Name,Quantity\n";
+ clubs.forEach((club,index)=>{csv+=`${index+1},"\${club}",${Number(orders[club])||0}\n`;});
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const link=document.createElement("a"),url=URL.createObjectURL(blob);
+ link.href=url;link.download="Biriyani_Collection_Report.csv";link.click();URL.revokeObjectURL(url);
+}
+function resetData(){
+ if(confirm("Clear all club quantities?")){orders={};localStorage.removeItem("biriyaniOrders");renderClubs();updateTotals();}
+}
+renderClubs();updateTotals();
+</script>
+</body>
+</html>
